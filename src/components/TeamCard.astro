@@ -11,41 +11,42 @@ const { member } = Astro.props;
 ---
 
 <div
-  class="bg-neutral-surface rounded-2xl border border-slate-200/80 border-t-4 border-t-primary shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group h-full"
+  class="bg-neutral-surface rounded-2xl border border-slate-200/80 border-t-4 border-t-primary shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col sm:flex-row group h-full"
 >
-  <div>
+  <div
+    class="relative w-full sm:w-48 md:w-52 lg:w-48 xl:w-52 h-64 sm:h-auto bg-slate-100 overflow-hidden shrink-0"
+  >
+    <img
+      src={member.image}
+      alt={`Foto de ${member.name}`}
+      class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
     <div
-      class="relative w-full h-70 bg-slate-100 overflow-hidden shrink-0"
+      class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"
     >
-      <img
-        src={member.image}
-        alt={`Foto de ${member.name}`}
-        class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-        loading="lazy"
-      />
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent"
-      >
-      </div>
-
-      {
-        member.badge && (
-          <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-surface/90 backdrop-blur-md text-secondary border border-slate-200 shadow-2xs z-10">
-            {member.badge}
-          </span>
-        )
-      }
-
-      {
-        member.license && (
-          <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 text-neutral-title backdrop-blur-xs border border-white/20 z-10">
-            {member.license}
-          </span>
-        )
-      }
     </div>
 
-    <div class="p-5 space-y-3">
+    {
+      member.badge && (
+        <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-surface/90 backdrop-blur-md text-primary border border-slate-200 shadow-2xs z-10">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
+          <span>{member.badge}</span>
+        </span>
+      )
+    }
+
+    {
+      member.license && (
+        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 text-neutral-title backdrop-blur-xs border border-white/20 z-10">
+          {member.license}
+        </span>
+      )
+    }
+  </div>
+
+  <div class="flex-1 p-5 flex flex-col justify-between gap-4">
+    <div class="space-y-3">
       <div>
         <span
           class="text-[10px] font-bold uppercase tracking-wider text-primary block leading-none"
@@ -68,7 +69,7 @@ const { member } = Astro.props;
                 <li class="flex items-start gap-1.5">
                   <Icon
                     name="check"
-                    class="w-3.5 h-3.5 text-accent shrink-0 mt-0.5"
+                    class="w-3.5 h-3.5 text-primary shrink-0 mt-0.5"
                   />
                   <span class="text-[11px] sm:text-xs leading-tight">
                     {topic}
@@ -80,21 +81,21 @@ const { member } = Astro.props;
         )
       }
     </div>
-  </div>
 
-  <div class="p-5 pt-0 space-y-2.5 mt-auto">
-    <a
-      href={member.whatsappUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="w-full py-2 px-3 rounded-xl text-white text-xs font-bold bg-primary hover:bg-primary-hover transition-all duration-200 flex items-center justify-center gap-1.5 group/btn"
-      aria-label={`Solicitar turno con ${member.name}`}
-    >
-      <span>Solicitar turno</span>
-      <Icon
-        name="arrow-right"
-        class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5"
-      />
-    </a>
+    <div class="pt-1 mt-auto">
+      <a
+        href={member.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full py-2 px-3 rounded-xl text-white text-xs font-bold bg-primary hover:bg-primary-hover transition-all duration-200 flex items-center justify-center gap-1.5 group/btn"
+        aria-label={`Solicitar turno con ${member.name}`}
+      >
+        <span>Solicitar turno</span>
+        <Icon
+          name="arrow-right"
+          class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5"
+        />
+      </a>
+    </div>
   </div>
 </div>

@@ -17,44 +17,54 @@ import { siteData } from '../data/siteData';
   />
 
   <section class="py-10 sm:py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         
-        <ContactCard 
-          title="WhatsApp"
-          value={siteData.contact.phoneDisplay}
-          href={siteData.contact.whatsappUrl}
-          icon="whatsapp"
-          borderColor="border-t-primary"
-        />
+        <div data-reveal style="--reveal-delay: 0ms">
+          <ContactCard 
+            title="WhatsApp"
+            value={siteData.contact.phoneDisplay}
+            href={siteData.contact.whatsappUrl}
+            icon="whatsapp"
+            borderColor="border-t-primary"
+          />
+        </div>
 
-        <ContactCard 
-          title="Ubicación"
-          value={`${siteData.location.address}, ${siteData.location.city}`}
-          href={siteData.location.googleMapsExternalUrl}
-          icon="location"
-          borderColor="border-t-primary"
-        />
+        <div data-reveal style="--reveal-delay: 80ms">
+          <ContactCard 
+            title="Ubicación"
+            value={`${siteData.location.address}, ${siteData.location.city}`}
+            href={siteData.location.googleMapsExternalUrl}
+            icon="location"
+            borderColor="border-t-primary"
+          />
+        </div>
 
-        <ContactCard 
-          title="Horarios de Atención"
-          value={siteData.contact.hours}
-          icon="clock"
-          borderColor="border-t-primary"
-        />
+        <div data-reveal style="--reveal-delay: 160ms">
+          <ContactCard 
+            title="Horarios de Atención"
+            value={siteData.contact.hours}
+            icon="clock"
+            borderColor="border-t-primary"
+          />
+        </div>
 
-        <ContactCard 
-          title="Instagram"
-          value="@espaciooctubre"
-          href={siteData.social.instagram}
-          icon="instagram"
-          borderColor="border-t-primary"
-        />
+        <div data-reveal style="--reveal-delay: 240ms">
+          <ContactCard 
+            title="Instagram"
+            value="@espaciooctubre"
+            href={siteData.social.instagram}
+            icon="instagram"
+            borderColor="border-t-primary"
+          />
+        </div>
 
       </div>
 
-      <MapEmbed />
+      <div data-reveal style="--reveal-delay: 150ms">
+        <MapEmbed />
+      </div>
 
     </div>
   </section>

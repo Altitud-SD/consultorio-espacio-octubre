@@ -79,6 +79,10 @@ const schemaOrgJSON = JSON.stringify({
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <script is:inline>
+      document.documentElement.classList.add('js-reveal');
+    </script>
+
     <script type="application/ld+json" set:html={schemaOrgJSON} />
   </head>
 
@@ -99,5 +103,30 @@ const schemaOrgJSON = JSON.stringify({
     <Footer />
     
     <WhatsAppFloat />
+
+    <script>
+      const revealElements = document.querySelectorAll('[data-reveal]');
+
+      if ('IntersectionObserver' in window && revealElements.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          {
+            threshold: 0.05,
+            rootMargin: '0px 0px -20px 0px',
+          }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
   </body>
 </html>

@@ -5,16 +5,13 @@ const doubleImages = [...galleryImages, ...galleryImages];
 ---
 
 <section class="py-14 bg-neutral-bg overflow-hidden select-none border-b border-slate-200/80">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8" data-reveal>
     <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold text-neutral-title tracking-tight">
       Nuestros Consultorios
     </h2>
   </div>
 
-  <div class="relative w-full overflow-hidden py-2 group">
-    <div class="absolute top-0 bottom-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-neutral-bg to-transparent z-10 pointer-events-none"></div>
-    <div class="absolute top-0 bottom-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-neutral-bg to-transparent z-10 pointer-events-none"></div>
-
+  <div class="relative w-full overflow-hidden py-2 group" data-reveal="scale" style="--reveal-delay: 100ms">
     <div class="flex gap-5 sm:gap-6 w-max animate-infinite-scroll group-hover:[animation-play-state:paused]">
       {doubleImages.map((img) => (
         <div class="w-72 sm:w-88 lg:w-96 shrink-0">

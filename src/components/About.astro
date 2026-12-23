@@ -3,10 +3,10 @@ import { siteData } from "../data/siteData";
 import { aboutData } from "../data/aboutData";
 ---
 
-<section class="py-14 bg-neutral-surface border-b border-slate-200/80">
+<section id="nosotros" class="py-14 bg-neutral-surface border-b border-slate-200/80 scroll-mt-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-      <div class="space-y-6">
+      <div class="space-y-6" data-reveal="left">
         <h2
           class="text-2xl sm:text-3xl md:text-4xl font-semibold text-neutral-title tracking-tight"
         >
@@ -24,7 +24,7 @@ import { aboutData } from "../data/aboutData";
         </p>
       </div>
 
-      <div class="p-8 sm:p-10 rounded-3xl shadow-xs relative overflow-hidden">
+      <div class="p-8 sm:p-10 rounded-3xl shadow-xs relative overflow-hidden" data-reveal="right" style="--reveal-delay: 120ms">
         <div
           class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl pointer-events-none"
         >
@@ -36,8 +36,8 @@ import { aboutData } from "../data/aboutData";
 
         <div class="space-y-6">
           {
-            aboutData.highlights.map((item) => (
-              <div class="flex items-center gap-4">
+            aboutData.highlights.map((item, index) => (
+              <div class="flex items-center gap-4" data-reveal style={`--reveal-delay: ${180 + index * 90}ms`}>
                 <div class="w-20 h-16 bg-primary-light text-primary rounded-2xl shrink-0 font-extrabold text-lg flex items-center justify-center border border-primary/10 shadow-2xs">
                   {item.number}
                 </div>
